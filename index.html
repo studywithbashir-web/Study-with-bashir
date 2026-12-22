@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Study with Bashir | Class 8 and 10</title>
+<meta name="claude:search" content="Study with Bashir is a question and answer study site for Class 8 and Class 10 students. Readers search, filter by subject and copy answers. Dark glass design with English, Sindhi and Urdu content.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@700&family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic&family=Noto+Sans+Arabic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 Inter,sans-serif;color:#e8edf7;background:linear-gradient(160deg,#0a0f1c,#16213e) fixed;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 0 0,#00d2ff40,transparent 45%),radial-gradient(circle at 100% 100%,#7b2cbf80,transparent 50%)}
+h1,h2{font-family:Poppins,sans-serif;line-height:1.3}
+header{position:sticky;top:0;z-index:2;backdrop-filter:blur(12px);background:#0a0f1ccc;border-bottom:1px solid #00d2ff40}
+.wrap{max-width:820px;margin:auto;padding:10px 16px}
+.row,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav{flex-wrap:nowrap;overflow-x:auto;padding-top:8px}
+b.logo{font:700 1.2rem Poppins,sans-serif;margin-right:auto}
+button,input,select,textarea,label.btn{font:inherit;color:inherit;background:#ffffff10;border:1px solid #00d2ff40;border-radius:10px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+button:hover,button.on{background:#00d2ff30;border-color:#00d2ff}
+input,select,textarea{width:100%;cursor:auto;margin-top:8px}
+option{background:#16213e}
+.card{margin-top:12px;border:1px solid #00d2ff40;border-radius:14px;background:#ffffff0d;backdrop-filter:blur(12px);padding:12px 16px}
+.card:hover{box-shadow:0 0 20px #00d2ff30}
+summary{cursor:pointer;font-weight:500}
+.card div{overflow-wrap:anywhere;margin-top:8px}
+[lang=ur]{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;text-align:right;line-height:2.3}
+[lang=sd]{font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif;text-align:right;line-height:2}
+small{color:#00d2ff;display:block}
+[hidden]{display:none!important}
+#toast{position:fixed;z-index:9;bottom:16px;left:16px;right:16px;margin:auto;width:fit-content;background:#00d2ff;color:#0a0f1c;padding:8px 16px;border-radius:10px}#toast:empty{display:none}#err{color:#ff8a8a;margin:8px 0}.badge{color:#00d2ff;border:1px solid;border-radius:20px;padding:2px 10px;font-size:.8rem}
+dialog{width:min(420px,92vw);background:#16213e;color:inherit;border:1px solid #00d2ff;border-radius:16px}
+footer{text-align:center;color:#a3aec6;padding:24px}
+/* premium background */
+body{background:linear-gradient(160deg,#070b16,#0d1428 45%,#16213e) fixed}
+body::before{inset:-12%;background:radial-gradient(circle at 18% 18%,#00d2ff38,transparent 34%),radial-gradient(circle at 85% 30%,#7b2cbf70,transparent 38%),radial-gradient(circle at 55% 92%,#3a5bff40,transparent 40%),radial-gradient(circle at 8% 80%,#d4af3718,transparent 28%);animation:drift 22s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at top,#000,transparent 75%);mask-image:radial-gradient(ellipse at top,#000,transparent 75%)}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.card{background:linear-gradient(135deg,#ffffff12,#ffffff06);box-shadow:0 8px 24px #0005,inset 0 1px 0 #ffffff14}
+h1{background:linear-gradient(90deg,#fff,#00d2ff,#b98cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{top:env(safe-area-inset-top,0px)}
+</style></head><body>
+<header><div class="wrap"><div class="row"><b class="logo">Study with Bashir</b><span id="badge" class="badge" hidden>Admin Mode ON</span><button id="login">Admin Login</button></div><nav id="tabs"></nav></div></header>
+<main class="wrap">
+<h1 style="text-align:center;font-size:clamp(2rem,9vw,3.2rem);margin:20px 0 0">Study with Bashir</h1>
+<p style="text-align:center;color:#a3aec6;margin:4px 0 16px">Class 8 and Class 10 questions and answers</p>
+<section id="admin" class="card" hidden>
+<h2>Admin Panel</h2>
+<form id="edit"><select id="sub" aria-label="Subject"></select><textarea id="q" placeholder="Question" required dir="auto"></textarea><textarea id="a" placeholder="Answer" rows="4" required dir="auto"></textarea>
+<div class="row"><button id="savebtn">Add Q&amp;A</button><button type="reset">Clear</button></div></form>
+<h2 id="mhead">Questions</h2>
+<div id="mlist" style="max-height:60vh;overflow:auto"></div>
+<h2>Bulk Paste / Import JSON</h2>
+<p>Choose the subject above, then paste [{"q":"Question","a":"Answer"}] or a full backup.</p>
+<textarea id="bulk" rows="5" aria-label="Bulk JSON" dir="auto"></textarea>
+<select id="mode" aria-label="Import mode"><option value="merge">Merge (add new, update matching)</option><option value="replace">Replace</option></select>
+<div class="row"><button id="apply" type="button">Apply JSON</button><label class="btn">Load JSON file<input id="imp" type="file" accept=".json" hidden></label><button id="exp">Export Backup (JSON)</button><button id="pub">Download public index.html</button></div>
+<input id="newpass" type="password" placeholder="New passcode (8+ characters)" autocomplete="new-password"><button id="pass">Change Passcode</button>
+<p>Edits are saved on this device only. To show them to everyone, download the public index.html and upload it to your host. Before a full public launch, move login to a backend such as Firebase.</p>
+</section>
+<input id="search" type="search" placeholder="Search questions and answers" aria-label="Search" dir="auto">
+<div id="list"></div>
+<p class="row"><button id="prev">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button></p>
+</main>
+<footer>© 2026 Study with Bashir | Free Public Learning Hub</footer>
+<dialog id="dlg"><form id="auth" novalidate><h2>Admin Login</h2><input id="user" placeholder="Username or email" autocomplete="username" autocapitalize="none"><input id="code" type="password" placeholder="Passcode" autocomplete="current-password" autocapitalize="none"><button type="button" id="eye" aria-pressed="false">👁 Show password</button><div id="err" role="alert"></div><p class="row"><button>Log in</button><button type="button" id="close">Cancel</button></p><a href="#" id="forgot" style="color:#00d2ff">Forgot / Reset to Default</a></form></dialog>
+<div id="toast" role="status"></div>
+<script type="application/json" id="published">null</script>
+<script>
+const SOURCE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const englishQA=[
+/* PASTE MORE ENGLISH HERE */
+];
+const mathQA=[
+{q:"What is addition (+)?",a:"Addition puts numbers together to find the total.\nExample: 27 + 15\nStep 1: 7 + 5 = 12, write 2, carry 1.\nStep 2: 2 + 1 + 1 = 4.\nAnswer: 42"},
+{q:"What is subtraction (−)?",a:"Subtraction takes one number away from another.\nExample: 52 − 27\nStep 1: Borrow: 12 − 7 = 5.\nStep 2: 4 − 2 = 2.\nAnswer: 25"},
+{q:"What is multiplication (×)?",a:"Multiplication is repeated addition.\nExample: 14 × 3\nStep 1: 10 × 3 = 30.\nStep 2: 4 × 3 = 12.\nStep 3: 30 + 12 = 42"},
+{q:"What is division (÷)?",a:"Division splits a number into equal parts.\nExample: 84 ÷ 4\nStep 1: 8 ÷ 4 = 2.\nStep 2: 4 ÷ 4 = 1.\nAnswer: 21"},
+{q:"Solve: 345 + 278",a:"5+8=13 (carry 1), 4+7+1=12 (carry 1), 3+2+1=6.\nAnswer: 623"},
+{q:"Solve: 600 − 248",a:"600 − 200 = 400\n400 − 48 = 352"},
+{q:"Solve: 25 × 12",a:"25 × 10 = 250\n25 × 2 = 50\nTotal: 300"},
+{q:"Solve: 17 ÷ 5",a:"5 × 3 = 15, and 17 − 15 = 2.\nAnswer: 3 remainder 2"},
+{q:"What is the order of operations?",a:"Brackets, powers, then × and ÷, then + and − (left to right).\n2 + 3 × 4 = 14"},
+{q:"Sara has 12 apples and gives away 5. How many are left?",a:"12 − 5 = 7 apples"},
+{q:"One pen costs 8. What do 6 pens cost?",a:"6 × 8 = 48"},
+{q:"36 students sit in 4 equal rows. How many per row?",a:"36 ÷ 4 = 9 students"},
+{q:"A car travels 60 km each hour. How far in 3 hours?",a:"60 × 3 = 180 km"},
+{q:"What is a fraction?",a:"A part of a whole. In 3/4, 3 is the numerator and 4 is the denominator."},
+{q:"Add: 1/5 + 2/5",a:"Same denominator, so add the tops: 3/5"},
+{q:"Add: 1/2 + 1/3",a:"1/2 = 3/6 and 1/3 = 2/6.\n3/6 + 2/6 = 5/6"},
+{q:"Multiply: 2/3 × 3/4",a:"(2×3)/(3×4) = 6/12 = 1/2"},
+{q:"Simplify 8/12",a:"Divide both by 4: 2/3"},
+{q:"What is a percentage?",a:"A number out of 100. 45% means 45/100."},
+{q:"Find 20% of 150",a:"20/100 × 150 = 30"},
+{q:"Change 3/4 into a percentage",a:"3/4 × 100 = 75%"},
+{q:"A 500 item has a 10% discount. What is the new price?",a:"10% of 500 = 50\n500 − 50 = 450"},
+{q:"Solve: x + 7 = 12",a:"Subtract 7 from both sides: x = 5"},
+{q:"Solve: 3x = 21",a:"Divide both sides by 3: x = 7"},
+{q:"Solve: 2x + 5 = 17",a:"2x = 12, so x = 6"},
+{q:"What is the quadratic formula?",a:"For ax² + bx + c = 0:\nx = [−b ± √(b² − 4ac)] / 2a"},
+{q:"Solve: x² − 5x + 6 = 0",a:"(x − 2)(x − 3) = 0\nx = 2 or x = 3"},
+{q:"What is the Pythagorean theorem?",a:"In a right triangle, a² + b² = c².\nExample: 3² + 4² = 5²"},
+/* PASTE MORE MATH HERE */
+];
+const scienceQA=[
+{q:"What is matter?",a:"Anything that has mass and takes up space."},
+{q:"What are the three common states of matter?",a:"Solid, liquid and gas."},
+{q:"What is force?",a:"A push or a pull."},
+{q:"What is gravity?",a:"A force that pulls objects toward each other, such as toward Earth."},
+{q:"What is the unit of force?",a:"The newton (N)."},
+{q:"What is energy?",a:"The ability to do work."},
+{q:"How fast does light travel in space?",a:"About 300,000 km per second."},
+{q:"How is speed calculated?",a:"Speed = distance ÷ time."},
+{q:"What is an atom?",a:"The smallest unit of an element."},
+{q:"What is a molecule?",a:"Two or more atoms joined together."},
+{q:"What is the formula of water?",a:"H₂O: two hydrogen atoms and one oxygen atom."},
+{q:"What is the symbol for gold?",a:"Au."},
+{q:"What is the pH of pure water at 25 °C?",a:"7, which is neutral."},
+{q:"What is evaporation?",a:"A liquid changing into a gas."},
+{q:"Which gas do plants take in to make food?",a:"Carbon dioxide."},
+{q:"What is photosynthesis?",a:"Plants use sunlight, water and carbon dioxide to make food and release oxygen."},
+{q:"What is a cell?",a:"The basic unit of life."},
+{q:"What is the job of the heart?",a:"To pump blood around the body."},
+{q:"What do the lungs do?",a:"They take in oxygen and remove carbon dioxide."},
+{q:"How many bones does an adult human have?",a:"206."},
+{q:"What is DNA?",a:"The molecule that carries genetic information."},
+{q:"What do red blood cells do?",a:"They carry oxygen around the body."},
+{q:"What are mammals?",a:"Animals that have hair and feed their young with milk."},
+{q:"Which planet is closest to the Sun?",a:"Mercury."},
+{q:"What causes day and night?",a:"The Earth spinning on its axis."},
+{q:"State Newton's second law.",a:"Force = mass × acceleration (F = ma)."},
+{q:"What is an isotope?",a:"Atoms of one element with different numbers of neutrons."},
+{q:"What is homeostasis?",a:"Keeping conditions inside the body stable."},
+/* PASTE MORE SCIENCE HERE */
+];
+const sstQA=[
+{q:"When was the Pakistan Resolution passed?",a:"23 March 1940, in Lahore."},
+{q:"When did Pakistan become independent?",a:"14 August 1947."},
+{q:"Who was the first Governor-General of Pakistan?",a:"Quaid-e-Azam Muhammad Ali Jinnah."},
+{q:"Which constitution is in force in Pakistan?",a:"The Constitution of 1973, with later amendments."},
+{q:"What is the longest river of Pakistan?",a:"The Indus River."},
+{q:"What is a citizen's duty?",a:"To obey the law, pay taxes and respect the rights of others."},
+/* PASTE MORE SST HERE */
+];
+const islamiyatQA=[
+{q:"What are the five pillars of Islam?",a:"Shahadah, Salah, Zakat, Sawm and Hajj."},
+{q:"How many Surahs are in the Holy Quran?",a:"114."},
+{q:"Where was the first revelation received?",a:"In the Cave of Hira."},
+{q:"In which year was the Hijrah to Madinah?",a:"622 CE."},
+{q:"What is the usual rate of Zakat on savings?",a:"2.5%, when the savings reach the nisab for one lunar year."},
+{q:"What is the first Surah of the Quran?",a:"Surah Al-Fatihah."},
+/* PASTE MORE ISLAMIYAT HERE */
+];
+const gkQA=[
+{q:"What is the largest continent?",a:"Asia."},
+{q:"What is the largest ocean?",a:"The Pacific Ocean."},
+{q:"How many continents are usually counted?",a:"Seven."},
+{q:"What is the highest mountain above sea level?",a:"Mount Everest."},
+{q:"What is the largest hot desert?",a:"The Sahara."},
+{q:"What is the largest country by area?",a:"Russia."},
+{q:"What is the capital of Afghanistan?",a:"Kabul."},
+{q:"What is the capital of Pakistan?",a:"Islamabad."},
+{q:"What is the capital of Japan?",a:"Tokyo."},
+{q:"What is the capital of France?",a:"Paris."},
+{q:"What is the capital of Egypt?",a:"Cairo."},
+{q:"What is the capital of Canada?",a:"Ottawa."},
+{q:"What is the capital of Australia?",a:"Canberra."},
+{q:"What is the capital of Turkey?",a:"Ankara."},
+{q:"What is the capital of Saudi Arabia?",a:"Riyadh."},
+{q:"In which year did World War II end?",a:"1945."},
+{q:"When was the United Nations founded?",a:"1945."},
+{q:"Who was the first person to walk on the Moon?",a:"Neil Armstrong, in 1969."},
+{q:"Which ancient people built the pyramids of Giza?",a:"The ancient Egyptians."},
+{q:"Who is credited with inventing the telephone?",a:"Alexander Graham Bell."},
+{q:"How many days are in a leap year?",a:"366."},
+{q:"How many minutes are in one day?",a:"1,440."},
+{q:"How many colours are usually named in a rainbow?",a:"Seven."},
+{q:"In which direction does the sun rise?",a:"In the east."},
+{q:"How many players from one football team are on the field?",a:"Eleven."},
+{q:"What is the second highest mountain in the world?",a:"K2."},
+{q:"What is the national flower of Pakistan?",a:"Jasmine."},
+{q:"What does WHO stand for?",a:"World Health Organization."},
+/* PASTE MORE GK HERE */
+];
+const computerQA=[
+{q:"What is a computer?",a:"An electronic machine that takes input, processes it, stores data and gives output."},
+{q:"What is hardware?",a:"The physical parts of a computer, such as the keyboard and screen."},
+{q:"What is software?",a:"Programs that tell the computer what to do."},
+{q:"What is the CPU?",a:"The processor. It carries out instructions."},
+{q:"What is RAM?",a:"Fast, temporary memory. It is cleared when the power is off."},
+{q:"What is an SSD?",a:"A fast storage drive with no moving parts."},
+{q:"Name two input devices.",a:"Keyboard and mouse."},
+{q:"Name two output devices.",a:"Monitor and printer."},
+{q:"What is an operating system?",a:"Software that manages the computer. Examples: Windows, Android, Linux."},
+{q:"What is application software?",a:"A program for a user task, such as a web browser."},
+{q:"What is the Internet?",a:"A worldwide network of connected computers."},
+{q:"What is the World Wide Web?",a:"A system of web pages that we open over the Internet."},
+{q:"What is a web browser?",a:"A program that opens websites, such as Chrome or Firefox."},
+{q:"What is a URL?",a:"The address of a page on the web."},
+{q:"What is a network?",a:"Two or more devices connected to share data."},
+{q:"What is a LAN?",a:"A Local Area Network, covering a small area like a school."},
+{q:"What does a router do?",a:"It sends data between networks."},
+{q:"What is an IP address?",a:"A number that identifies a device on a network."},
+{q:"What is a firewall?",a:"A security system that blocks unwanted network traffic."},
+{q:"What is a strong password?",a:"A long, unique password that is hard to guess."},
+{q:"What is coding?",a:"Writing instructions for a computer in a programming language."},
+{q:"What is HTML used for?",a:"To give a web page its structure."},
+{q:"What is CSS used for?",a:"To style a web page."},
+{q:"What is a variable?",a:"A named place to store a value. Example: let age = 12;"},
+{q:"What is a loop?",a:"Code that repeats until a condition is no longer true."},
+{q:"What is an algorithm?",a:"A step-by-step method to solve a problem."},
+{q:"What is a flowchart?",a:"A diagram that shows the steps of an algorithm."},
+{q:"What is the binary number system?",a:"A system using only 0 and 1. Example: 5 = 101"},
+/* PASTE MORE COMPUTER HERE */
+];
+const sindhiQA=[
+{q:"شاهه جو رسالو ڪنهن جو ڪلام آهي؟",a:"شاهه عبداللطيف ڀٽائي\nShah Abdul Latif Bhittai"},
+{q:"سنڌي الف بي ۾ گهڻا اکر آهن؟",a:"52\nBavanjah (fifty-two) letters"},
+{q:"”ڪتاب“ جي انگريزي معنيٰ ڇا آهي؟",a:"Book\nKitabu"},
+{q:"”پاڻي“ جي انگريزي معنيٰ ڇا آهي؟",a:"Water\nPani"},
+{q:"”استاد“ جي انگريزي معنيٰ ڇا آهي؟",a:"Teacher\nUstadu"},
+{q:"سنڌ جي گاديءَ جو هنڌ ڪهڙو آهي؟",a:"ڪراچي\nKarachi"},
+{q:"اسم ڇا کي چئبو آهي؟",a:"ڪنهن شخص، جاءِ يا شيءِ جي نالي کي\nNoun"},
+{q:"ضمير ڇا آهي؟",a:"اسم جي بدران ڪم ايندڙ لفظ\nPronoun"},
+{q:"صفت ڇا آهي؟",a:"اسم جي خوبي يا خامي ڏيکاريندڙ لفظ\nAdjective"},
+{q:"فعل ڇا آهي؟",a:"ڪم جو ڪرڻ يا ٿيڻ ڏيکاريندڙ لفظ\nVerb"},
+{q:"ظرف ڇا ڏيکاريندو آهي؟",a:"ڪم جو وقت يا جاءِ\nAdverb of time or place"},
+{q:"حرف جملو ڇا ڪندو آهي؟",a:"لفظن يا جملن کي ڳنڍيندو آهي، جهڙوڪ ”۽“\nConjunction"},
+{q:"حرف ندا ڇا ظاهر ڪندو آهي؟",a:"سڏ يا جذبو\nInterjection"},
+{q:"زمان جا مکيه قسم ڪهڙا آهن؟",a:"ماضي، حال ۽ مستقبل\nPast, present, future"},
+{q:"”مان پڙهان ٿو“ ڪهڙو زمان آهي؟",a:"زمان حال\nPresent tense"},
+{q:"”مون خط لکيو“ ڪهڙو زمان آهي؟",a:"زمان ماضي\nPast tense"},
+{q:"”اسين اسڪول وينداسين“ ڪهڙو زمان آهي؟",a:"زمان مستقبل\nFuture tense"},
+{q:"عدد جا ڪيترا قسم آهن؟",a:"ٻه: واحد ۽ جمع\nSingular and plural"},
+{q:"”ڇوڪرو“ جو جمع ڇا آهي؟",a:"ڇوڪرا\nBoys"},
+{q:"”ڇوڪري“ جو جمع ڇا آهي؟",a:"ڇوڪريون\nGirls"},
+{q:"”ڇوڪرو“ جو مؤنث ڇا آهي؟",a:"ڇوڪري\nFeminine form"},
+{q:"”گهوڙو“ جو مؤنث ڇا آهي؟",a:"گهوڙي\nMare"},
+{q:"”ڏينهن“ جو ضد ڇا آهي؟",a:"رات\nNight"},
+{q:"”سچ“ جو ضد ڇا آهي؟",a:"ڪوڙ\nFalsehood"},
+{q:"”وڏو“ جو ضد ڇا آهي؟",a:"ننڍو\nSmall"},
+{q:"”گرم“ جو ضد ڇا آهي؟",a:"ٿڌو\nCold"},
+{q:"”نئون“ جو ضد ڇا آهي؟",a:"پراڻو\nOld"},
+{q:"”سج“ جو هم معنيٰ لفظ ٻڌايو.",a:"سورج\nSun"},
+{q:"نثر ڇا کي چئبو آهي؟",a:"وزن ۽ قافيي جي پابنديءَ کان آزاد لکت\nProse"},
+{q:"ڪهاڻي ڇا آهي؟",a:"ڪردارن ۽ واقعن وارو مختصر قصو\nShort story"},
+{q:"ناول ڇا آهي؟",a:"زندگيءَ بابت ڊگهو افسانوي قصو\nNovel"},
+{q:"ڊرامو ڇا آهي؟",a:"اسٽيج يا پردي تي پيش ڪرڻ لاءِ لکيل قصو\nDrama"},
+{q:"آتم ڪهاڻي ڇا آهي؟",a:"ليکڪ جي پاڻ لکيل پنهنجي زندگيءَ جي ڪهاڻي\nAutobiography"},
+{q:"سوانح عمري ڇا آهي؟",a:"ڪنهن ٻئي جي لکيل ڪنهن شخص جي حياتي\nBiography"},
+{q:"سفرنامو ڇا آهي؟",a:"سفر جي احوال واري لکت\nTravelogue"},
+{q:"مضمون ڇا آهي؟",a:"ڪنهن موضوع تي ترتيبوار لکت\nEssay"},
+{q:"نظم ڇا کي چئبو آهي؟",a:"وزن ۽ ترتيب واري شاعراڻي لکت\nPoetry"},
+{q:"بيت ڇا آهي؟",a:"سنڌي شاعريءَ جي قديم ۽ مشهور صنف\nBait"},
+{q:"وائي ڇا آهي؟",a:"ڳائڻ لاءِ موزون سنڌي شعري صنف\nWai"},
+{q:"حمد ڇا آهي؟",a:"الله تعاليٰ جي تعريف وارو ڪلام\nPraise of Allah"},
+{q:"نعت ڇا آهي؟",a:"حضرت محمد ﷺ جي شان ۾ ڪلام\nPraise of the Prophet"},
+{q:"مرثيو ڇا آهي؟",a:"ڪنهن جي وفات جي غم ۾ چيل ڪلام\nElegy"},
+{q:"رباعيءَ ۾ گهڻيون سٽون ٿينديون آهن؟",a:"چار\nFour lines"},
+{q:"قافيو ڇا آهي؟",a:"شعر جي آخر ۾ ايندڙ هم آواز لفظ\nRhyme"},
+{q:"رديف ڇا آهي؟",a:"قافيي کان پوءِ ورجايل لفظ\nRefrain"},
+{q:"غزل جي پهرئين شعر کي ڇا چئبو آهي؟",a:"مطلع\nMatla"},
+{q:"غزل جي آخري شعر کي ڇا چئبو آهي، جنهن ۾ تخلص هجي؟",a:"مقطع\nMaqta"},
+{q:"تخلص ڇا آهي؟",a:"شاعر جو شعري نالو\nPen name"},
+{q:"شاهه لطيف جي مزار ڪٿي آهي؟",a:"ڀٽ شاهه\nBhit Shah"},
+{q:"شاهه جي رسالي جو پهريون سر عام طور ڪهڙو هوندو آهي؟",a:"سر ڪلياڻ\nSur Kalyan"},
+{q:"شاهه لطيف مارئيءَ کي ڪهڙي ڳالهه جي علامت بڻايو آهي؟",a:"وطن سان محبت\nLove of homeland"},
+{q:"سچل سرمست کي ڪهڙو لقب مليل آهي؟",a:"شاعر هفت زبان\nPoet of seven languages"},
+{q:"سچل سرمست جي مزار ڪٿي آهي؟",a:"درازا، خيرپور\nDaraza"},
+{q:"سامي ڇا لاءِ مشهور آهي؟",a:"سندس سلوڪن لاءِ\nFamous for his Sloks"},
+{q:"شيخ اياز ڪير هو؟",a:"جديد سنڌي شاعريءَ جو وڏو شاعر\nGreat modern poet"},
+{q:"شيخ اياز شاهه جي رسالي جو ڪهڙي ٻوليءَ ۾ منظوم ترجمو ڪيو؟",a:"اردو\nUrdu"},
+{q:"مرزا قليچ بيگ ڇا لاءِ مشهور آهي؟",a:"گهڻن ڪتابن جي تصنيف ۽ ترجمي لاءِ\nProlific writer and translator"},
+{q:"”زينت“ ناول ڪنهن لکيو؟",a:"مرزا قليچ بيگ\nMirza Qaleech Beg"},
+{q:"ڊاڪٽر نبي بخش خان بلوچ ڪهڙي ڪم لاءِ مشهور آهي؟",a:"تحقيق ۽ لوڪ ادب گڏ ڪرڻ لاءِ\nResearch and folklore"},
+{q:"امر جليل ڇا لاءِ مشهور آهي؟",a:"ڪهاڻين ۽ ڪالمن لاءِ\nStories and columns"},
+{q:"جمال ابڙو ڪهڙي صنف لاءِ مشهور آهي؟",a:"ڪهاڻي\nShort stories"},
+{q:"ڪشنچند بيوس ڪير هو؟",a:"جديد سنڌي شاعريءَ جو اڳواڻ شاعر\nPioneer of modern poetry"},
+{q:"مضمون جا ٽي مکيه حصا ڪهڙا آهن؟",a:"تعارف، متن ۽ نتيجو\nIntroduction, body, conclusion"},
+{q:"مضمون جي تعارف ۾ ڇا لکبو آهي؟",a:"موضوع جي مختصر واقفيت\nBrief opening"},
+{q:"مضمون جي نتيجي ۾ ڇا لکبو آهي؟",a:"اهم نقطن جو تت\nSummary"},
+{q:"”وڻن جا فائدا“ مضمون لاءِ ٻه نقطا ٻڌايو.",a:"وڻ آڪسيجن ۽ ڇانوَ ڏين ٿا.\nOxygen and shade"},
+{q:"”تعليم جي اهميت“ مضمون لاءِ هڪ نقطو ٻڌايو.",a:"تعليم انسان ۾ شعور پيدا ڪري ٿي.\nEducation builds awareness"},
+{q:"”صفائي“ مضمون لاءِ هڪ نقطو ٻڌايو.",a:"صفائي بيمارين کان بچائي ٿي.\nCleanliness prevents disease"},
+{q:"”وقت جي قدر“ مضمون لاءِ هڪ نقطو ٻڌايو.",a:"ويل وقت واپس نه ٿو اچي.\nLost time never returns"},
+{q:"خط جا مکيه حصا ڪهڙا آهن؟",a:"پتو ۽ تاريخ، القاب، متن ۽ پڇاڙي\nParts of a letter"},
+/* PASTE MORE SINDHI HERE */
+];
+const urduQA=[
+{q:"پاکستان کا قومی ترانہ کس نے لکھا؟",a:"حفیظ جالندھری\nHafeez Jalandhari wrote the national anthem."},
+{q:"شاعرِ مشرق کسے کہتے ہیں؟",a:"علامہ محمد اقبال\nAllama Iqbal is called the Poet of the East."},
+{q:"اسم کسے کہتے ہیں؟",a:"کسی شخص، جگہ یا چیز کے نام کو۔\nA noun."},
+{q:"فعل کسے کہتے ہیں؟",a:"وہ لفظ جس سے کسی کام کا کرنا یا ہونا ظاہر ہو۔\nA verb."},
+{q:"”دن“ کا متضاد کیا ہے؟",a:"رات\nThe opposite of day is night."},
+{q:"”کتاب“ کی جمع کیا ہے؟",a:"کتابیں یا کتب\nPlural of book."},
+/* PASTE MORE URDU HERE */
+];
+
+const english8QA=[
+{q:"What is a noun?",a:"A noun is a word that names a person, place, thing or idea.\nExample: Ahmed, school, pen, honesty."},
+{q:"What is a proper noun?",a:"A proper noun is the special name of a person or place. It begins with a capital letter.\nExample: Karachi is a big city."},
+{q:"What is a common noun?",a:"A common noun is the general name of a person, place or thing.\nExample: The boy is in the park."},
+{q:"What is a collective noun?",a:"A collective noun names a group as one unit.\nExample: a team of players, a flock of birds."},
+{q:"What is an abstract noun?",a:"An abstract noun names a feeling, quality or idea that we cannot touch.\nExample: Kindness is a good quality."},
+{q:"What is a pronoun?",a:"A pronoun is a word used in place of a noun.\nExample: Sara is kind. She helps everyone."},
+{q:"What is a personal pronoun?",a:"A personal pronoun stands for a person or thing, such as I, we, you, he, she, it and they.\nExample: They are playing."},
+{q:"What is a possessive pronoun?",a:"A possessive pronoun shows who owns something, such as mine, yours, hers and ours.\nExample: This book is mine."},
+{q:"What is a reflexive pronoun?",a:"A reflexive pronoun refers back to the subject. It ends in -self or -selves.\nExample: He hurt himself."},
+{q:"What is a verb?",a:"A verb is a word that shows an action or a state.\nExample: The child runs. The sky is blue."},
+{q:"What is a transitive verb?",a:"A transitive verb needs an object to complete its meaning.\nExample: She reads a book. (object: a book)"},
+{q:"What is an intransitive verb?",a:"An intransitive verb does not need an object.\nExample: The baby sleeps."},
+{q:"What is a helping verb?",a:"A helping verb supports the main verb, such as is, am, are, has, have, will and can.\nExample: I am writing."},
+{q:"What are the three forms of the verb 'write'?",a:"The three forms are: write (base), wrote (past) and written (past participle)."},
+{q:"What is an adjective?",a:"An adjective is a word that describes a noun or pronoun.\nExample: She has a red bag."},
+{q:"What are the degrees of adjectives?",a:"There are three degrees: positive, comparative and superlative.\nExample: tall, taller, tallest."},
+{q:"What are the comparative and superlative of 'good'?",a:"The comparative is 'better' and the superlative is 'best'.\nExample: He is the best player."},
+{q:"Find the adjective: The clever fox ran away.",a:"The adjective is 'clever' because it describes the noun 'fox'."},
+{q:"What is an adverb?",a:"An adverb describes a verb, an adjective or another adverb.\nExample: He walks slowly."},
+{q:"What are the main kinds of adverbs?",a:"The main kinds are adverbs of manner (quickly), time (today), place (here) and frequency (often)."},
+{q:"Change 'careful' into an adverb.",a:"The adverb is 'carefully'.\nExample: She drives carefully."},
+{q:"What is a preposition?",a:"A preposition shows the relation of a noun or pronoun to another word.\nExample: The cat is under the chair."},
+{q:"Fill in: The meeting is ___ Monday.",a:"The answer is 'on'. We use 'on' with days and dates.\nThe meeting is on Monday."},
+{q:"Fill in: She was born ___ 2013.",a:"The answer is 'in'. We use 'in' with years and months.\nShe was born in 2013."},
+{q:"Fill in: School starts ___ 8 o'clock.",a:"The answer is 'at'. We use 'at' with clock times.\nSchool starts at 8 o'clock."},
+{q:"What is a conjunction?",a:"A conjunction joins words, phrases or sentences.\nExample: Ali and Umar are friends."},
+{q:"Join using 'but': He is poor. He is honest.",a:"He is poor but he is honest."},
+{q:"Join using 'because': I stayed home. I was ill.",a:"I stayed home because I was ill."},
+{q:"What are articles?",a:"The articles are 'a', 'an' and 'the'. 'A' and 'an' are indefinite. 'The' is definite."},
+{q:"When do we use 'an'?",a:"We use 'an' before a word that begins with a vowel sound.\nExample: an apple, an hour."},
+{q:"Fill in: ___ sun rises in the east.",a:"The answer is 'The', because there is only one sun that we mean.\nThe sun rises in the east."},
+{q:"What is the present indefinite tense?",a:"It is used for habits and facts: subject + base verb (add s or es for he, she, it).\nExample: She goes to school."},
+{q:"What is the present continuous tense?",a:"It shows an action going on now: is/am/are + verb-ing.\nExample: They are eating."},
+{q:"What is the present perfect tense?",a:"It shows a completed action with a link to the present: has/have + past participle.\nExample: I have done my homework."},
+{q:"What is the present perfect continuous tense?",a:"It shows an action that started in the past and still continues: has/have been + verb-ing.\nExample: He has been reading for two hours."},
+{q:"What is the past indefinite tense?",a:"It shows an action completed in the past: subject + past form.\nExample: We visited the zoo yesterday."},
+{q:"What is the past continuous tense?",a:"It shows an action that was going on in the past: was/were + verb-ing.\nExample: I was sleeping."},
+{q:"What is the past perfect tense?",a:"It shows the earlier of two past actions: had + past participle.\nExample: The train had left before we arrived."},
+{q:"What is the future indefinite tense?",a:"It shows an action that will happen: will + base verb.\nExample: I will call you."},
+{q:"What is the future continuous tense?",a:"It shows an action that will be going on: will be + verb-ing.\nExample: She will be studying at night."},
+{q:"What is the future perfect tense?",a:"It shows an action that will be complete before a future time: will have + past participle.\nExample: He will have finished by noon."},
+{q:"What is the active voice?",a:"In the active voice, the subject does the action.\nExample: Ali kicks the ball."},
+{q:"What is the passive voice?",a:"In the passive voice, the subject receives the action.\nExample: The ball is kicked by Ali."},
+{q:"Change to passive: She sings a song.",a:"A song is sung by her."},
+{q:"Change to passive: He broke the window.",a:"The window was broken by him."},
+{q:"Change to passive: I have written a letter.",a:"A letter has been written by me."},
+{q:"Change to passive: They will help us.",a:"We will be helped by them."},
+{q:"What is direct speech?",a:"Direct speech gives the exact words of the speaker inside quotation marks.\nExample: He said, 'I am tired.'"},
+{q:"What is indirect speech?",a:"Indirect speech reports the meaning without the exact words.\nExample: He said that he was tired."},
+{q:"Change to indirect: She said, 'I like mangoes.'",a:"She said that she liked mangoes."},
+{q:"Change to indirect: He said to me, 'Where do you live?'",a:"He asked me where I lived."},
+{q:"Change to indirect: The teacher said, 'Open your books.'",a:"The teacher told the students to open their books."},
+{q:"Change to indirect: Ali said, 'I have finished my work.'",a:"Ali said that he had finished his work."},
+{q:"What is a sentence?",a:"A sentence is a group of words that makes complete sense.\nExample: Birds fly in the sky."},
+{q:"What are the four kinds of sentences?",a:"Assertive (statement), interrogative (question), imperative (order or request) and exclamatory (strong feeling)."},
+{q:"What are the subject and predicate?",a:"The subject is who or what we talk about. The predicate tells something about the subject.\nExample: The girl (subject) sings well (predicate)."},
+{q:"Change to negative: He plays cricket.",a:"He does not play cricket."},
+{q:"Change to interrogative: You are a student.",a:"Are you a student?"},
+{q:"What is a synonym?",a:"A synonym is a word with a similar meaning.\nExample: big and large."},
+{q:"Give synonyms of 'brave' and 'begin'.",a:"Brave: courageous, bold.\nBegin: start, commence."},
+{q:"What is an antonym?",a:"An antonym is a word with the opposite meaning.\nExample: hot and cold."},
+{q:"Give antonyms of 'victory', 'arrive' and 'rich'.",a:"Victory: defeat.\nArrive: depart.\nRich: poor."},
+{q:"What is the plural of child, leaf and tooth?",a:"Child: children.\nLeaf: leaves.\nTooth: teeth."},
+{q:"What is the feminine of king, uncle and lion?",a:"King: queen.\nUncle: aunt.\nLion: lioness."},
+{q:"What is the meaning of 'a piece of cake'?",a:"It means something very easy.\nExample: The test was a piece of cake."},
+{q:"What is the meaning of 'once in a blue moon'?",a:"It means very rarely.\nExample: He visits us once in a blue moon."},
+{q:"Punctuate: where are you going ali",a:"Where are you going, Ali?"},
+{q:"When do we use a capital letter?",a:"We use it at the start of a sentence, for proper nouns, for days and months, and for the pronoun 'I'."},
+{q:"What are the parts of an application?",a:"The parts are: receiver's address, subject, salutation, body, closing, the writer's name and the date."},
+{q:"What are the three parts of an essay?",a:"An essay has an introduction, which presents the topic; a body, which explains the main points; and a conclusion, which sums them up."},
+/* PASTE MORE CLASS 8 ENGLISH HERE */
+];
+const S={english8:["Class 8 English",english8QA],english:["English",englishQA],math:["Mathematics",mathQA],science:["Science",scienceQA],sst:["Pak Studies & Civics",sstQA],islamiyat:["Islamiyat",islamiyatQA],gk:["General Knowledge",gkQA],computer:["Computer Science",computerQA],sindhi:["Sindhi",sindhiQA],urdu:["Urdu",urduQA]};
+const $=i=>document.getElementById(i);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast("Could not save here. Export a backup.");return false}};
+const valid=d=>d&&Object.keys(S).every(k=>Array.isArray(d[k])&&d[k].every(x=>x&&typeof x.q=="string"&&typeof x.a=="string"));
+const base=JSON.parse($("published").textContent)||Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v[1]]));
+const saved=get("swb10_data");
+if(saved&&!saved.english8)saved.english8=base.english8;
+let db=valid(saved)?saved:base;
+let tab="all",page=0,admin=false,editing=null,timer;
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const write=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
+const DEF="BashirAdmin2026";
+const passcode=()=>(read("swb_admin_pass")||"").trim()||DEF;
+if(!(read("swb_admin_pass")||"").trim())write("swb_admin_pass",DEF);
+admin=read("swb_admin_session")==="1";
+function toast(m){const t=$("toast");($("dlg").open?$("dlg"):document.body).append(t);t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent="",3000)}
+function twice(b,fn){if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.label;fn();return}b.dataset.ok=1;b.dataset.label=b.textContent;b.textContent="Tap again to confirm";setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.label}},4000)}
+// add the new Sindhi set to data already saved on this device (once)
+if(db!==base&&!read("swb_sindhi70")){const have=new Set(db.sindhi.map(x=>x.q));db.sindhi.push(...base.sindhi.filter(x=>!have.has(x.q)));set("swb10_data",db)}
+write("swb_sindhi70","1");
+// remove the old English set from data saved on this device (once)
+if(db!==base&&!read("swb_en_cleared")){db.english=[];set("swb10_data",db)}
+write("swb_en_cleared","1");
+const el=(t,text,c)=>{const e=document.createElement(t);e.textContent=text||"";if(c)e.className=c;return e};
+const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=fn;return b};
+function card(k,x){
+ const d=el("details","","card"),s=el("summary"),lang={urdu:"ur",sindhi:"sd"}[k];
+ if(lang){d.dir="rtl";d.lang=lang}
+ if(tab=="all"){const t=el("small",S[k][0]);t.dir="ltr";t.lang="en";s.append(t)}
+ const q=el("span",x.q);q.dir="auto";s.append(q);d.append(s);
+ x.a.split("\n").forEach(line=>{const p=el("div",line);p.dir="auto";d.append(p)});
+ const r=el("div","","row");r.dir="ltr";r.lang="en";
+ const c=btn("Copy Answer",async()=>{try{await navigator.clipboard.writeText(x.a);c.textContent="Copied!"}catch{c.textContent="Copy failed"}});
+ r.append(c);
+ if(admin)r.append(btn("Edit",()=>{editing={k,x};$("sub").value=k;$("q").value=x.q;$("a").value=x.a;$("savebtn").textContent="Save Changes";$("admin").scrollIntoView()}),
+  btn("Delete",e=>twice(e.target,()=>{db[k].splice(db[k].indexOf(x),1);$("edit").reset();$("sub").value=k;commit()})));
+ d.append(r);return d
+}
+function render(){
+ const term=$("search").value.trim().toLowerCase();
+ const items=(tab=="all"?Object.keys(S):[tab]).flatMap(k=>db[k].map(x=>[k,x])).filter(([,x])=>(x.q+" "+x.a).toLowerCase().includes(term));
+ const pages=Math.max(1,Math.ceil(items.length/20));page=Math.min(page,pages-1);
+ $("list").replaceChildren(...items.slice(page*20,page*20+20).map(i=>card(...i)));
+ if(!items.length)$("list").append(el("p","No questions found."));
+ $("page").textContent=`Page ${page+1} of ${pages} (${items.length})`;
+ $("prev").disabled=!page;$("next").disabled=page>=pages-1;
+ const total=Object.keys(S).reduce((n,k)=>n+db[k].length,0);
+ $("tabs").replaceChildren(...[["all","All",total],...Object.keys(S).map(k=>[k,S[k][0],db[k].length])].map(([k,n,c])=>{
+  const b=btn(`${n} (${c})`,()=>{tab=k;page=0;render()});if(k==tab)b.className="on";return b}));
+ $("admin").hidden=!admin;$("login").textContent=admin?"Logout":"Admin Login";$("badge").hidden=!admin;manage()
+}
+function manage(){
+ const k=$("sub").value;
+ $("mhead").textContent=S[k][0]+" questions ("+db[k].length+")";
+ $("mlist").replaceChildren(...(admin?db[k].map(x=>card(k,x)):[]));
+}
+function commit(){set("swb10_data",db);render()}
+function download(name,text,type){const l=el("a");l.href=URL.createObjectURL(new Blob([text],{type}));l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)}
+Object.keys(S).forEach(k=>$("sub").add(new Option(S[k][0],k)));
+$("search").oninput=()=>{page=0;render()};
+$("prev").onclick=()=>{page--;render();scrollTo(0,0)};
+$("next").onclick=()=>{page++;render();scrollTo(0,0)};
+function session(on){admin=on;write("swb_admin_session",on?"1":null);$("edit").reset();render()}
+function show(on){$("code").type=on?"text":"password";$("eye").textContent=on?"🙈 Hide password":"👁 Show password";$("eye").setAttribute("aria-pressed",on)}
+function closeLogin(){const d=$("dlg");d.close?d.close():d.removeAttribute("open");$("auth").reset();show(false);$("err").textContent=""}
+$("login").onclick=()=>{if(admin){session(false);toast("Logged out");return}const d=$("dlg");d.showModal?d.showModal():d.setAttribute("open","")};
+$("close").onclick=closeLogin;
+$("eye").onclick=()=>show($("code").type==="password");
+$("forgot").onclick=e=>{e.preventDefault();write("swb_admin_pass",null);$("err").textContent="";toast("Passcode reset to the default")};
+$("auth").onsubmit=e=>{e.preventDefault();
+ const u=$("user").value.trim().toLowerCase(),c=$("code").value.trim();
+ if(!["admin","bashir","admin@studywithbashir.local"].includes(u)||c!==passcode()){$("err").textContent="Invalid username or passcode";return}
+ closeLogin();session(true);toast("Admin Mode ON")};
+$("pass").onclick=()=>{const v=$("newpass").value.trim();if(v.length<8)return toast("Use at least 8 characters");write("swb_admin_pass",v);$("newpass").value="";toast(read("swb_admin_pass")===v?"Passcode changed":"Could not save the passcode")};
+$("edit").onreset=()=>{editing=null;$("savebtn").textContent="Add Q&A"};
+$("edit").onsubmit=e=>{e.preventDefault();
+ const k=$("sub").value,x={q:$("q").value.trim(),a:$("a").value.trim()};if(!x.q||!x.a)return;
+ if(editing){const i=db[editing.k].indexOf(editing.x);if(editing.k==k)db[k][i]=x;else{db[editing.k].splice(i,1);db[k].push(x)}}else db[k].push(x);
+ $("edit").reset();$("sub").value=k;tab=k;commit()};
+$("sub").onchange=manage;
+$("exp").onclick=()=>download("study-with-bashir-backup.json",JSON.stringify(db,null,1),"application/json");
+$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f){$("bulk").value=await f.text();toast("File loaded. Tap Apply JSON.")}};
+function apply(){
+ try{const d=JSON.parse($("bulk").value.trim().replace(/^\uFEFF/,""));
+  const sets=Array.isArray(d)?{[$("sub").value]:d}:d,keys=Object.keys(sets).filter(k=>S[k]);
+  if(!keys.length||!keys.every(k=>Array.isArray(sets[k])&&sets[k].length&&sets[k].every(x=>x&&typeof x.q=="string"&&x.q.trim()&&typeof x.a=="string"&&x.a.trim())))throw 0;
+  keys.forEach(k=>{const list=$("mode").value==="replace"?[]:db[k].slice();
+   sets[k].forEach(x=>{const n={q:x.q.trim(),a:x.a.trim()},i=list.findIndex(y=>y.q===n.q);i<0?list.push(n):list[i]=n});db[k]=list});
+  $("bulk").value="";$("edit").reset();page=0;commit();toast("Questions imported")
+ }catch{toast('Invalid JSON. Use [{"q":"...","a":"..."}]')}
+}
+$("apply").onclick=e=>$("mode").value==="replace"?twice(e.target,apply):apply();
+$("pub").onclick=()=>download("index.html",SOURCE.replace(/(<script type="application\/json" id="published">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(db).replace(/</g,"\\u003c")+b),"text/html");
+render();
+</script></body></html>
