@@ -38,35 +38,42 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 h1{background:linear-gradient(90deg,#fff,#00d2ff,#b98cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 header{top:env(safe-area-inset-top,0px)}
+/* website layout */
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+.wrap{max-width:1000px}
+.menu{display:flex;gap:18px;padding:0;overflow:visible}
+.menu a{color:#e8edf7;text-decoration:none;font-weight:500}
+.menu a:hover{color:#00d2ff}
+@media(max-width:600px){header .logo{width:100%;text-align:center}.menu{width:100%;justify-content:center;gap:14px;font-size:.9rem}}
+.hero{text-align:center;padding:64px 20px 56px;border-bottom:1px solid #00d2ff30}
+.hero h1{font-size:clamp(2.2rem,8vw,4rem);margin:0}
+.hero p{font-size:1.1rem;color:#a3aec6}
+.cta{display:inline-block;margin-top:8px;padding:12px 28px;border-radius:30px;background:linear-gradient(90deg,#00d2ff,#7b2cbf);color:#fff;text-decoration:none;font-weight:700}
+h2{text-align:center;margin:36px 0 16px}
+#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;overflow:visible;padding:0}
+#tabs button{white-space:normal;min-height:84px;border-radius:16px;font-weight:700}
 </style></head><body>
-<header><div class="wrap"><div class="row"><b class="logo">Study with Bashir</b><span id="badge" class="badge" hidden>Admin Mode ON</span><button id="login">Admin Login</button></div><nav id="tabs"></nav></div></header>
-<main class="wrap">
-<h1 style="text-align:center;font-size:clamp(2rem,9vw,3.2rem);margin:20px 0 0">Study with Bashir</h1>
-<p style="text-align:center;color:#a3aec6;margin:4px 0 16px">Class 8 and Class 10 questions and answers</p>
-<section id="admin" class="card" hidden>
-<h2>Admin Panel</h2>
-<form id="edit"><select id="sub" aria-label="Subject"></select><textarea id="q" placeholder="Question" required dir="auto"></textarea><textarea id="a" placeholder="Answer" rows="4" required dir="auto"></textarea>
-<div class="row"><button id="savebtn">Add Q&amp;A</button><button type="reset">Clear</button></div></form>
-<h2 id="mhead">Questions</h2>
-<div id="mlist" style="max-height:60vh;overflow:auto"></div>
-<h2>Bulk Paste / Import JSON</h2>
-<p>Choose the subject above, then paste [{"q":"Question","a":"Answer"}] or a full backup.</p>
-<textarea id="bulk" rows="5" aria-label="Bulk JSON" dir="auto"></textarea>
-<select id="mode" aria-label="Import mode"><option value="merge">Merge (add new, update matching)</option><option value="replace">Replace</option></select>
-<div class="row"><button id="apply" type="button">Apply JSON</button><label class="btn">Load JSON file<input id="imp" type="file" accept=".json" hidden></label><button id="exp">Export Backup (JSON)</button><button id="pub">Download public index.html</button></div>
-<input id="newpass" type="password" placeholder="New passcode (8+ characters)" autocomplete="new-password"><button id="pass">Change Passcode</button>
-<p>Edits are saved on this device only. To show them to everyone, download the public index.html and upload it to your host. Before a full public launch, move login to a backend such as Firebase.</p>
+<header><div class="wrap row"><b class="logo">📚 Study with Bashir</b><nav class="menu"><a href="#home">Home</a><a href="#subjects">Subjects</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></div></header>
+<section id="home" class="hero">
+<h1>Study with Bashir</h1>
+<p>Free questions and answers for Class 8 and Class 10 students.</p>
+<a class="cta" href="#subjects">Start Learning</a>
 </section>
+<main class="wrap">
+<h2 id="subjects">Our Subjects</h2>
+<nav id="tabs"></nav>
+<h2 id="questions">Questions and Answers</h2>
 <input id="search" type="search" placeholder="Search questions and answers" aria-label="Search" dir="auto">
 <div id="list"></div>
 <p class="row"><button id="prev">Previous</button><span id="page" aria-live="polite"></span><button id="next">Next</button></p>
+<section id="contact" class="card" style="text-align:center">
+<h2>Customer Service Helpline</h2>
+<p>Call: <a style="color:#00d2ff" href="tel:+923082383692">0308 2383692</a></p>
+<p><a style="display:inline-block;background:#25d366;color:#05210f;padding:10px 20px;border-radius:12px;text-decoration:none;font-weight:700" href="https://wa.me/923082383692" target="_blank" rel="noopener">WhatsApp: 0308 2383692</a></p>
+</section>
 </main>
 <footer>© 2026 Study with Bashir | Free Public Learning Hub</footer>
-<dialog id="dlg"><form id="auth" novalidate><h2>Admin Login</h2><input id="user" placeholder="Username or email" autocomplete="username" autocapitalize="none"><input id="code" type="password" placeholder="Passcode" autocomplete="current-password" autocapitalize="none"><button type="button" id="eye" aria-pressed="false">👁 Show password</button><div id="err" role="alert"></div><p class="row"><button>Log in</button><button type="button" id="close">Cancel</button></p><a href="#" id="forgot" style="color:#00d2ff">Forgot / Reset to Default</a></form></dialog>
-<div id="toast" role="status"></div>
-<script type="application/json" id="published">null</script>
 <script>
-const SOURCE="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 const englishQA=[
 /* PASTE MORE ENGLISH HERE */
 ];
@@ -294,7 +301,6 @@ const urduQA=[
 {q:"”کتاب“ کی جمع کیا ہے؟",a:"کتابیں یا کتب\nPlural of book."},
 /* PASTE MORE URDU HERE */
 ];
-
 const english8QA=[
 {q:"What is a noun?",a:"A noun is a word that names a person, place, thing or idea.\nExample: Ahmed, school, pen, honesty."},
 {q:"What is a proper noun?",a:"A proper noun is the special name of a person or place. It begins with a capital letter.\nExample: Karachi is a big city."},
@@ -370,97 +376,32 @@ const english8QA=[
 ];
 const S={english8:["Class 8 English",english8QA],english:["English",englishQA],math:["Mathematics",mathQA],science:["Science",scienceQA],sst:["Pak Studies & Civics",sstQA],islamiyat:["Islamiyat",islamiyatQA],gk:["General Knowledge",gkQA],computer:["Computer Science",computerQA],sindhi:["Sindhi",sindhiQA],urdu:["Urdu",urduQA]};
 const $=i=>document.getElementById(i);
-const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast("Could not save here. Export a backup.");return false}};
-const valid=d=>d&&Object.keys(S).every(k=>Array.isArray(d[k])&&d[k].every(x=>x&&typeof x.q=="string"&&typeof x.a=="string"));
-const base=JSON.parse($("published").textContent)||Object.fromEntries(Object.entries(S).map(([k,v])=>[k,v[1]]));
-const saved=get("swb10_data");
-if(saved&&!saved.english8)saved.english8=base.english8;
-let db=valid(saved)?saved:base;
-let tab="all",page=0,admin=false,editing=null,timer;
-const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const write=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
-const DEF="BashirAdmin2026";
-const passcode=()=>(read("swb_admin_pass")||"").trim()||DEF;
-if(!(read("swb_admin_pass")||"").trim())write("swb_admin_pass",DEF);
-admin=read("swb_admin_session")==="1";
-function toast(m){const t=$("toast");($("dlg").open?$("dlg"):document.body).append(t);t.textContent=m;clearTimeout(timer);timer=setTimeout(()=>t.textContent="",3000)}
-function twice(b,fn){if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.label;fn();return}b.dataset.ok=1;b.dataset.label=b.textContent;b.textContent="Tap again to confirm";setTimeout(()=>{if(b.dataset.ok){delete b.dataset.ok;b.textContent=b.dataset.label}},4000)}
-// add the new Sindhi set to data already saved on this device (once)
-if(db!==base&&!read("swb_sindhi70")){const have=new Set(db.sindhi.map(x=>x.q));db.sindhi.push(...base.sindhi.filter(x=>!have.has(x.q)));set("swb10_data",db)}
-write("swb_sindhi70","1");
-// remove the old English set from data saved on this device (once)
-if(db!==base&&!read("swb_en_cleared")){db.english=[];set("swb10_data",db)}
-write("swb_en_cleared","1");
 const el=(t,text,c)=>{const e=document.createElement(t);e.textContent=text||"";if(c)e.className=c;return e};
-const btn=(text,fn)=>{const b=el("button",text);b.type="button";b.onclick=fn;return b};
+let tab="all",page=0;
 function card(k,x){
  const d=el("details","","card"),s=el("summary"),lang={urdu:"ur",sindhi:"sd"}[k];
  if(lang){d.dir="rtl";d.lang=lang}
  if(tab=="all"){const t=el("small",S[k][0]);t.dir="ltr";t.lang="en";s.append(t)}
  const q=el("span",x.q);q.dir="auto";s.append(q);d.append(s);
  x.a.split("\n").forEach(line=>{const p=el("div",line);p.dir="auto";d.append(p)});
- const r=el("div","","row");r.dir="ltr";r.lang="en";
- const c=btn("Copy Answer",async()=>{try{await navigator.clipboard.writeText(x.a);c.textContent="Copied!"}catch{c.textContent="Copy failed"}});
- r.append(c);
- if(admin)r.append(btn("Edit",()=>{editing={k,x};$("sub").value=k;$("q").value=x.q;$("a").value=x.a;$("savebtn").textContent="Save Changes";$("admin").scrollIntoView()}),
-  btn("Delete",e=>twice(e.target,()=>{db[k].splice(db[k].indexOf(x),1);$("edit").reset();$("sub").value=k;commit()})));
- d.append(r);return d
+ const c=el("button","Copy Answer");c.lang="en";c.style.marginTop="8px";
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(x.a);c.textContent="Copied!"}catch{c.textContent="Copy failed"}};
+ d.append(c);return d
 }
 function render(){
  const term=$("search").value.trim().toLowerCase();
- const items=(tab=="all"?Object.keys(S):[tab]).flatMap(k=>db[k].map(x=>[k,x])).filter(([,x])=>(x.q+" "+x.a).toLowerCase().includes(term));
- const pages=Math.max(1,Math.ceil(items.length/20));page=Math.min(page,pages-1);
+ const items=(tab=="all"?Object.keys(S):[tab]).flatMap(k=>S[k][1].map(x=>[k,x])).filter(([,x])=>(x.q+" "+x.a).toLowerCase().includes(term));
+ const pages=Math.max(1,Math.ceil(items.length/20));
  $("list").replaceChildren(...items.slice(page*20,page*20+20).map(i=>card(...i)));
  if(!items.length)$("list").append(el("p","No questions found."));
  $("page").textContent=`Page ${page+1} of ${pages} (${items.length})`;
  $("prev").disabled=!page;$("next").disabled=page>=pages-1;
- const total=Object.keys(S).reduce((n,k)=>n+db[k].length,0);
- $("tabs").replaceChildren(...[["all","All",total],...Object.keys(S).map(k=>[k,S[k][0],db[k].length])].map(([k,n,c])=>{
-  const b=btn(`${n} (${c})`,()=>{tab=k;page=0;render()});if(k==tab)b.className="on";return b}));
- $("admin").hidden=!admin;$("login").textContent=admin?"Logout":"Admin Login";$("badge").hidden=!admin;manage()
+ const total=Object.values(S).reduce((n,v)=>n+v[1].length,0);
+ $("tabs").replaceChildren(...[["all","All",total],...Object.keys(S).map(k=>[k,S[k][0],S[k][1].length])].map(([k,n,c])=>{
+  const b=el("button",`${n} (${c})`,k==tab?"on":"");b.onclick=()=>{tab=k;page=0;render();$("questions").scrollIntoView()};return b}))
 }
-function manage(){
- const k=$("sub").value;
- $("mhead").textContent=S[k][0]+" questions ("+db[k].length+")";
- $("mlist").replaceChildren(...(admin?db[k].map(x=>card(k,x)):[]));
-}
-function commit(){set("swb10_data",db);render()}
-function download(name,text,type){const l=el("a");l.href=URL.createObjectURL(new Blob([text],{type}));l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)}
-Object.keys(S).forEach(k=>$("sub").add(new Option(S[k][0],k)));
 $("search").oninput=()=>{page=0;render()};
 $("prev").onclick=()=>{page--;render();scrollTo(0,0)};
 $("next").onclick=()=>{page++;render();scrollTo(0,0)};
-function session(on){admin=on;write("swb_admin_session",on?"1":null);$("edit").reset();render()}
-function show(on){$("code").type=on?"text":"password";$("eye").textContent=on?"🙈 Hide password":"👁 Show password";$("eye").setAttribute("aria-pressed",on)}
-function closeLogin(){const d=$("dlg");d.close?d.close():d.removeAttribute("open");$("auth").reset();show(false);$("err").textContent=""}
-$("login").onclick=()=>{if(admin){session(false);toast("Logged out");return}const d=$("dlg");d.showModal?d.showModal():d.setAttribute("open","")};
-$("close").onclick=closeLogin;
-$("eye").onclick=()=>show($("code").type==="password");
-$("forgot").onclick=e=>{e.preventDefault();write("swb_admin_pass",null);$("err").textContent="";toast("Passcode reset to the default")};
-$("auth").onsubmit=e=>{e.preventDefault();
- const u=$("user").value.trim().toLowerCase(),c=$("code").value.trim();
- if(!["admin","bashir","admin@studywithbashir.local"].includes(u)||c!==passcode()){$("err").textContent="Invalid username or passcode";return}
- closeLogin();session(true);toast("Admin Mode ON")};
-$("pass").onclick=()=>{const v=$("newpass").value.trim();if(v.length<8)return toast("Use at least 8 characters");write("swb_admin_pass",v);$("newpass").value="";toast(read("swb_admin_pass")===v?"Passcode changed":"Could not save the passcode")};
-$("edit").onreset=()=>{editing=null;$("savebtn").textContent="Add Q&A"};
-$("edit").onsubmit=e=>{e.preventDefault();
- const k=$("sub").value,x={q:$("q").value.trim(),a:$("a").value.trim()};if(!x.q||!x.a)return;
- if(editing){const i=db[editing.k].indexOf(editing.x);if(editing.k==k)db[k][i]=x;else{db[editing.k].splice(i,1);db[k].push(x)}}else db[k].push(x);
- $("edit").reset();$("sub").value=k;tab=k;commit()};
-$("sub").onchange=manage;
-$("exp").onclick=()=>download("study-with-bashir-backup.json",JSON.stringify(db,null,1),"application/json");
-$("imp").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f){$("bulk").value=await f.text();toast("File loaded. Tap Apply JSON.")}};
-function apply(){
- try{const d=JSON.parse($("bulk").value.trim().replace(/^\uFEFF/,""));
-  const sets=Array.isArray(d)?{[$("sub").value]:d}:d,keys=Object.keys(sets).filter(k=>S[k]);
-  if(!keys.length||!keys.every(k=>Array.isArray(sets[k])&&sets[k].length&&sets[k].every(x=>x&&typeof x.q=="string"&&x.q.trim()&&typeof x.a=="string"&&x.a.trim())))throw 0;
-  keys.forEach(k=>{const list=$("mode").value==="replace"?[]:db[k].slice();
-   sets[k].forEach(x=>{const n={q:x.q.trim(),a:x.a.trim()},i=list.findIndex(y=>y.q===n.q);i<0?list.push(n):list[i]=n});db[k]=list});
-  $("bulk").value="";$("edit").reset();page=0;commit();toast("Questions imported")
- }catch{toast('Invalid JSON. Use [{"q":"...","a":"..."}]')}
-}
-$("apply").onclick=e=>$("mode").value==="replace"?twice(e.target,apply):apply();
-$("pub").onclick=()=>download("index.html",SOURCE.replace(/(<script type="application\/json" id="published">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(db).replace(/</g,"\\u003c")+b),"text/html");
 render();
 </script></body></html>
